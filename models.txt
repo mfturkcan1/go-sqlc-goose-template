@@ -1,0 +1,15 @@
+CREATE TABLE authors (
+  id   BIGSERIAL PRIMARY KEY,
+  name text      NOT NULL,
+  bio  text
+);
+
+CREATE TABLE IF NOT EXISTS todo_go (
+    id uuid DEFAULT uuidv7() PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT,
+    has_done BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    deleted_at     TIMESTAMPTZ
+)
